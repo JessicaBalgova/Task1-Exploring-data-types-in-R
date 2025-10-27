@@ -1,0 +1,109 @@
+---
+title: "Task1.qmd"
+author: "Jessica Balgová"
+format: html
+editor: visual
+---
+# Numeric
+population <- 3.8e6        # population size
+avg_temp <- 9.7             # annual average temperature (°C)
+area_km2 <- 891.8           # city area in km²
+rating <- 9.3               # tourism rating (1–10)
+
+# Integer
+num_districts <- 12L
+num_bridges <- 960L
+num_universities <- 4L
+
+# Logical
+has_river <- TRUE
+is_capital <- TRUE
+
+# Character
+city_name <- "Berlin"
+region <- "Berlin-Brandenburg"
+nickname <- "The Grey City with a Colorful Heart"
+
+cat(paste(city_name, "is the capital of", region, "with a population of", 
+          population, "people, known as", nickname, "."))
+# 1. Numeric vector (combine numeric + integer)
+numeric_vector <- c(population, avg_temp, area_km2, rating,
+                    num_districts, num_bridges, num_universities)
+
+# 2. Sequence vector (from 10 to 100 by 5)
+sequence_vector <- seq(10, 100, by = 5)
+
+# 3. Logical vector of length 10
+logical_vector <- sample(c(TRUE, FALSE), 10, replace = TRUE)
+
+numeric_vector
+sequence_vector
+logical_vector
+# 3×3 matrix with random numbers -50 to 50
+city_matrix <- matrix(sample(-50:50, 9), nrow = 3, ncol = 3)
+rownames(city_matrix) <- c("Mitte", "Kreuzberg", "Charlottenburg")
+colnames(city_matrix) <- c("Pollution", "GreenAreas", "Traffic")
+
+city_matrix
+rowMeans(city_matrix)
+colMeans(city_matrix)
+berlin_list <- list(
+  description = "Berlin is a dynamic European metropolis blending history, art, and innovation.",
+  population = population,
+  avg_temp = avg_temp,
+  area_km2 = area_km2,
+  numeric_vector = numeric_vector,
+  sequence_vector = sequence_vector,
+  logical_vector = logical_vector,
+  city_matrix = city_matrix
+)
+
+berlin_list
+tourism_level <- factor(
+  c("high", "medium", "high", "low", "medium", "high"),
+  levels = c("low", "medium", "high")
+)
+
+table(tourism_level)
+# Create data frame
+districts <- data.frame(
+  name = c("Mitte", "Kreuzberg", "Charlottenburg", "Prenzlauer Berg", "Neukölln", "Spandau"),
+  population_thousands = c(100, 150, 130, 160, 145, 110),
+  has_park = c(TRUE, TRUE, TRUE, FALSE, FALSE, TRUE),
+  category = factor(c("central", "artsy", "historic", "residential", "multicultural", "industrial"))
+)
+
+# Rename columns
+colnames(districts) <- c("District", "Pop_Thousands", "Has_Park", "Category")
+
+# Show structure and summary
+str(districts)
+summary(districts)
+
+# Add new column: estimated green-space area
+districts$Green_Area_m2 <- ifelse(districts$Has_Park, districts$Pop_Thousands * 15, districts$Pop_Thousands * 5)
+
+districts
+
+---
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+## Running Code
+
+When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r}
+1 + 1
+```
+
+You can add options to executable code like this
+
+```{r}
+#| echo: false
+2 * 2
+```
+
+The `echo: false` option disables the printing of code (only output is displayed).
